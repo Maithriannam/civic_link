@@ -89,16 +89,13 @@ npm run install:all
 
 ### 2. Configure Environment Variables
 
-In local development, **no `MONGO_URI` is required** — if `MONGO_URI` is not set, the backend automatically connects to your local MongoDB instance (`127.0.0.1:27017`, database `gramaconnect`), or you can configure `MONGO_HOST`, `MONGO_PORT`, and `MONGO_DB` individually.
+In local development, **no `MONGODB_URL` is required** — if `MONGODB_URL` / `MONGO_URI` is not set, the backend automatically connects to your local MongoDB instance (`127.0.0.1:27017`, database `CivicLink`), or you can configure `MONGODB_URL` and `DATABASE_NAME` for MongoDB Atlas.
 
 Create `backend/.env` from `backend/.env.example`:
 
 ```env
-# Use MONGO_URI for MongoDB Atlas (Vercel production), or omit it locally to use 127.0.0.1:27017 / gramaconnect
-MONGO_HOST=127.0.0.1
-MONGO_PORT=27017
-MONGO_DB=gramaconnect
-# MONGO_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/gramaconnect?retryWrites=true&w=majority
+MONGODB_URL=mongodb+srv://YOUR_USERNAME:YOUR_PASSWORD@YOUR_CLUSTER_URL/CivicLink
+DATABASE_NAME=CivicLink
 
 JWT_SECRET=replace_with_a_long_random_secret_string
 JWT_EXPIRES_IN=7d
@@ -159,7 +156,8 @@ The root `vercel.json` builds `frontend/dist` and routes `/api/(.*)` to `/api/in
 1. Push this repository to GitHub.
 2. Import the repository into Vercel (leave Root Directory as `./`).
 3. Add these **Environment Variables** in Vercel Project Settings:
-   - `MONGO_URI` — Your MongoDB Atlas connection string
+   - `MONGODB_URL` (or `MONGO_URI`) — Your MongoDB Atlas connection string
+   - `DATABASE_NAME` — `CivicLink`
    - `JWT_SECRET` — A strong random secret string
    - `FRONTEND_URL` — Your deployed Vercel URL (e.g., `https://gramaconnect.vercel.app`)
    - `NODE_ENV` — `production`
