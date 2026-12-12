@@ -443,7 +443,7 @@ async function seedDatabase(uriOverride) {
         'Hand-picked chemical-free tomatoes, okra, spinach, ridge gourd, and curry leaves harvested fresh every morning from our Ward 3 garden.',
       price: 220,
       category: 'Fresh Produce',
-      image: '/images/product-veggies.svg',
+      image: '/images/product-veggies.jpg',
       location: 'Green Valley, Ward 3',
       seller: citizen1._id,
       isAvailable: true,
@@ -454,7 +454,7 @@ async function seedDatabase(uriOverride) {
         'Eco-friendly, sturdy bamboo baskets crafted locally. Ideal for kitchen produce, laundry, or living room organization.',
       price: 480,
       category: 'Handmade & Crafts',
-      image: '/images/product-basket.svg',
+      image: '/images/product-basket.jpg',
       location: 'Green Valley, Ward 3',
       seller: citizen1._id,
       isAvailable: true,
@@ -465,7 +465,7 @@ async function seedDatabase(uriOverride) {
         'Unprocessed raw honey sourced from local beekeepers near the foothill farms. Packed in sterilized glass jars.',
       price: 360,
       category: 'Fresh Produce',
-      image: '/images/product-honey.svg',
+      image: '/images/product-honey.jpg',
       location: 'Market Road, Ward 5',
       seller: citizen2._id,
       isAvailable: true,
@@ -476,7 +476,7 @@ async function seedDatabase(uriOverride) {
         'Traditional handmade clay cooling pot with brass tap fitted. Naturally cools drinking water without electricity.',
       price: 420,
       category: 'Household',
-      image: '/images/product-pottery.svg',
+      image: '/images/product-pottery.jpg',
       location: 'Market Road, Ward 5',
       seller: citizen2._id,
       isAvailable: true,
@@ -487,7 +487,7 @@ async function seedDatabase(uriOverride) {
         'Well-maintained cast-iron sewing machine, freshly oiled and serviced. Great for home tailoring startups.',
       price: 3800,
       category: 'Tools & Equipment',
-      image: '/images/product-sewing.svg',
+      image: '/images/product-sewing.jpg',
       location: 'School Lane, Ward 4',
       seller: provider2._id,
       isAvailable: true,
@@ -498,7 +498,7 @@ async function seedDatabase(uriOverride) {
         'Solid teakwood student study desk with side drawer and matching chair in clean condition. Easy ground-floor pickup.',
       price: 2400,
       category: 'Furniture',
-      image: '/images/product-desk.svg',
+      image: '/images/product-desk.jpg',
       location: 'Temple Street, Ward 2',
       seller: provider1._id,
       isAvailable: true,
@@ -509,7 +509,7 @@ async function seedDatabase(uriOverride) {
         'Pure, fresh morning cow milk directly from our small home dairy. Delivered in clean steel containers nearby.',
       price: 60,
       category: 'Fresh Produce',
-      image: '/images/product-milk.svg',
+      image: '/images/product-milk.jpg',
       location: 'Green Valley, Ward 3',
       seller: citizen1._id,
       isAvailable: true,
@@ -520,7 +520,7 @@ async function seedDatabase(uriOverride) {
         'Traditional sun-dried mango and lemon pickle made at home with cold-pressed mustard oil and no preservatives.',
       price: 180,
       category: 'Fresh Produce',
-      image: '/images/product-pickle.svg',
+      image: '/images/product-pickle.jpg',
       location: 'Town Square, Ward 1',
       seller: citizen1._id,
       isAvailable: true,
@@ -531,7 +531,7 @@ async function seedDatabase(uriOverride) {
         'Farm-fresh country chicken eggs collected daily from free-range backyard hens.',
       price: 110,
       category: 'Fresh Produce',
-      image: '/images/product-eggs.svg',
+      image: '/images/product-eggs.jpg',
       location: 'Green Valley, Ward 3',
       seller: citizen2._id,
       isAvailable: true,
@@ -542,7 +542,7 @@ async function seedDatabase(uriOverride) {
         'Strong hand-forged weeding hoe and grass sickle with smooth wooden handles for kitchen gardens and farms.',
       price: 340,
       category: 'Tools & Equipment',
-      image: '/images/product-tools.svg',
+      image: '/images/product-tools.jpg',
       location: 'Market Road, Ward 5',
       seller: citizen2._id,
       isAvailable: true,
@@ -553,7 +553,7 @@ async function seedDatabase(uriOverride) {
         'Soft, breathable 100% cotton double bedsheet woven by local weavers. Easy to wash and long-lasting.',
       price: 550,
       category: 'Clothing',
-      image: '/images/product-cloth.svg',
+      image: '/images/product-cloth.jpg',
       location: 'School Lane, Ward 4',
       seller: provider2._id,
       isAvailable: true,
@@ -564,7 +564,7 @@ async function seedDatabase(uriOverride) {
         'Clean, gently used Class 4 to 6 story books and science activity guides for school children.',
       price: 290,
       category: 'Books & Study',
-      image: '/images/product-books.svg',
+      image: '/images/product-books.jpg',
       location: 'Temple Street, Ward 2',
       seller: provider1._id,
       isAvailable: true,
@@ -573,7 +573,11 @@ async function seedDatabase(uriOverride) {
 
   const createdProducts = [];
   for (const p of productSeeds) {
-    const { doc } = await ensureDoc(Product, { name: p.name, seller: p.seller }, p);
+    const { doc, created } = await ensureDoc(Product, { name: p.name, seller: p.seller }, p);
+    if (!created && (!doc.image || doc.image.endsWith('.svg'))) {
+      doc.image = p.image;
+      await doc.save();
+    }
     createdProducts.push(doc);
   }
 

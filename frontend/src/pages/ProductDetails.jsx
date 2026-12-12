@@ -126,9 +126,9 @@ export default function ProductDetails() {
       <AlertBanner type="success" message={success} onClose={() => setSuccess('')} />
 
       <div className="card-surface overflow-hidden grid grid-cols-1 md:grid-cols-2">
-        <div className="bg-[#F5F9FF] flex items-center justify-center min-h-[280px] p-4">
+        <div className="bg-[#F5F9FF] flex items-center justify-center min-h-[280px] overflow-hidden">
           {product.image ? (
-            <img src={product.image} alt={product.name} className="w-full max-h-[380px] object-contain rounded-[12px]" />
+            <img src={product.image} alt={product.name} className="w-full h-full min-h-[280px] max-h-[420px] object-cover" />
           ) : (
             <ShoppingBag className="w-12 h-12 text-blue-300" strokeWidth={1.5} />
           )}
