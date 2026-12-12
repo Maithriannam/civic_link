@@ -201,7 +201,7 @@ async function seedDatabase(uriOverride) {
       location: 'Town Square, Ward 1',
       salary: '₹400 / day',
       jobType: 'Daily Wage',
-      image: '/images/job-delivery.jpg',
+      image: '/images/job-milk-delivery.jpg',
       creator: citizen2._id,
       status: 'Open',
     },
@@ -214,7 +214,7 @@ async function seedDatabase(uriOverride) {
       location: 'Temple Street, Ward 2',
       salary: '₹650 / day',
       jobType: 'Daily Wage',
-      image: '/images/job-events.jpg',
+      image: '/images/job-catering.jpg',
       creator: citizen1._id,
       status: 'Open',
     },
@@ -240,7 +240,7 @@ async function seedDatabase(uriOverride) {
       location: 'Riverbank Road, Ward 6',
       salary: '₹600 / day',
       jobType: 'Daily Wage',
-      image: '/images/job-farming.jpg',
+      image: '/images/job-harvest.jpg',
       creator: citizen2._id,
       status: 'Open',
     },
@@ -266,7 +266,7 @@ async function seedDatabase(uriOverride) {
       location: 'School Lane, Ward 4',
       salary: '₹4,500 / month',
       jobType: 'Part-Time',
-      image: '/images/job-care.jpg',
+      image: '/images/job-housekeeping.jpg',
       creator: provider2._id,
       status: 'Open',
     },
@@ -281,9 +281,11 @@ async function seedDatabase(uriOverride) {
       j,
       legacyTitle ? { title: legacyTitle, creator: j.creator } : null
     );
-    if (!created && !doc.image && j.image) {
-      doc.image = j.image;
-      await doc.save();
+    if (!created && j.image && (!doc.image || doc.image.startsWith('/images/'))) {
+      if (doc.image !== j.image) {
+        doc.image = j.image;
+        await doc.save();
+      }
     }
     createdJobs.push(doc);
   }
@@ -366,7 +368,7 @@ async function seedDatabase(uriOverride) {
       priceUnit: 'base service',
       location: 'Temple Street, Ward 2',
       availability: 'Mon–Sat, 9:00 AM – 6:00 PM',
-      image: '/images/service-electrician.jpg',
+      image: '/images/service-appliance.jpg',
       provider: provider1._id,
     },
     {
@@ -419,7 +421,7 @@ async function seedDatabase(uriOverride) {
       priceUnit: 'per month',
       location: 'School Lane, Ward 4',
       availability: 'Mon–Fri, 5:00 PM – 7:00 PM',
-      image: '/images/service-tutor.jpg',
+      image: '/images/service-english.jpg',
       provider: provider2._id,
     },
     {
@@ -432,7 +434,7 @@ async function seedDatabase(uriOverride) {
       priceUnit: 'starting price',
       location: 'Town Square, Ward 1',
       availability: 'Mon–Sat, 10:00 AM – 7:00 PM',
-      image: '/images/service-tailor.jpg',
+      image: '/images/service-uniform.jpg',
       provider: provider2._id,
     },
     {
@@ -446,7 +448,7 @@ async function seedDatabase(uriOverride) {
       priceUnit: 'Free Community Service',
       location: 'Town Square, Ward 1',
       availability: 'Sat–Sun, 10:00 AM – 1:00 PM',
-      image: '/images/service-assistance.jpg',
+      image: '/images/service-paperwork.jpg',
       provider: provider2._id,
     },
   ];
@@ -460,9 +462,11 @@ async function seedDatabase(uriOverride) {
       s,
       legacyTitle ? { title: legacyTitle, provider: s.provider } : null
     );
-    if (!created && !doc.image && s.image) {
-      doc.image = s.image;
-      await doc.save();
+    if (!created && s.image && (!doc.image || doc.image.startsWith('/images/'))) {
+      if (doc.image !== s.image) {
+        doc.image = s.image;
+        await doc.save();
+      }
     }
     createdServices.push(doc);
   }
