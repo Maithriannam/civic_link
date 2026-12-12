@@ -51,6 +51,10 @@ const jobSchema = new mongoose.Schema(
       enum: ['Daily Wage', 'Hourly', 'Part-Time', 'Full-Time', 'Contract'],
       default: 'Full-Time',
     },
+    image: {
+      type: String,
+      default: '',
+    },
     creator: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',

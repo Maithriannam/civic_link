@@ -244,38 +244,45 @@ export default function HelpSupport() {
               const isOpen = item.status === 'Pending';
 
               return (
-                <div key={item._id} className="card-surface p-6 flex flex-col justify-between space-y-4">
+                <div key={item._id} className="card-surface overflow-hidden flex flex-col justify-between">
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-medium text-[#007BFF] bg-[#F5F9FF] px-2.5 py-1 rounded-[6px]">
-                          {tCategory(item.category)}
-                        </span>
-                        <StatusBadge status={item.helpType === 'free' ? 'Free' : 'Paid'} />
-                        {item.urgency === 'Urgent' && (
-                          <span className="text-xs font-medium px-2 py-0.5 rounded-[6px] bg-red-50 text-red-700 border border-red-200">
-                            Urgent
-                          </span>
-                        )}
+                    {item.image && (
+                      <div className="h-44 bg-[#F5F9FF] overflow-hidden">
+                        <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
                       </div>
-                      <StatusBadge status={item.status} />
-                    </div>
-
-                    <h2 className="text-base font-semibold text-[#1E293B] mb-2">
-                      <bdi>{item.title}</bdi>
-                    </h2>
-                    <p className="text-sm text-slate-600 leading-relaxed mb-3">
-                      <bdi>{item.description}</bdi>
-                    </p>
-
-                    {item.helpType === 'paid' && item.budget > 0 && (
-                      <p className="text-sm font-semibold text-[#007BFF] tabular-nums">
-                        {formatCurrency(item.budget)}
-                      </p>
                     )}
+                    <div className="p-6 pb-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-xs font-medium text-[#007BFF] bg-[#F5F9FF] px-2.5 py-1 rounded-[6px]">
+                            {tCategory(item.category)}
+                          </span>
+                          <StatusBadge status={item.helpType === 'free' ? 'Free' : 'Paid'} />
+                          {item.urgency === 'Urgent' && (
+                            <span className="text-xs font-medium px-2 py-0.5 rounded-[6px] bg-red-50 text-red-700 border border-red-200">
+                              Urgent
+                            </span>
+                          )}
+                        </div>
+                        <StatusBadge status={item.status} />
+                      </div>
+
+                      <h2 className="text-base font-semibold text-[#1E293B] mb-2">
+                        <bdi>{item.title}</bdi>
+                      </h2>
+                      <p className="text-sm text-slate-600 leading-relaxed mb-3">
+                        <bdi>{item.description}</bdi>
+                      </p>
+
+                      {item.helpType === 'paid' && item.budget > 0 && (
+                        <p className="text-sm font-semibold text-[#007BFF] tabular-nums">
+                          {formatCurrency(item.budget)}
+                        </p>
+                      )}
+                    </div>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-100 space-y-3">
+                  <div className="px-6 pb-6 pt-4 border-t border-slate-100 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
                       <span className="inline-flex items-center gap-1">
                         <MapPin className="w-3.5 h-3.5 text-slate-400" strokeWidth={1.5} />

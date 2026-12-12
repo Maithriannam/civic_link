@@ -99,7 +99,7 @@ const getJob = asyncHandler(async (req, res) => {
 });
 
 const createJob = asyncHandler(async (req, res) => {
-  const { title, description, category, location, salary, jobType, expiryDays } = req.body;
+  const { title, description, category, location, salary, jobType, image, expiryDays } = req.body;
 
   if (!title || !description || !category || !location || !salary) {
     throw new AppError('Title, description, category, location, and salary are required.', 400);
@@ -115,6 +115,7 @@ const createJob = asyncHandler(async (req, res) => {
     location,
     salary,
     jobType: jobType || 'Full-Time',
+    image: image || '',
     creator: req.user._id,
     expiresAt,
   });
@@ -138,13 +139,14 @@ const updateJob = asyncHandler(async (req, res) => {
     throw new AppError('Only the job creator or an administrator can update this job.', 403);
   }
 
-  const { title, description, category, location, salary, jobType, status, isArchived } = req.body;
+  const { title, description, category, location, salary, jobType, image, status, isArchived } = req.body;
   if (title !== undefined) job.title = title;
   if (description !== undefined) job.description = description;
   if (category !== undefined) job.category = category;
   if (location !== undefined) job.location = location;
   if (salary !== undefined) job.salary = salary;
   if (jobType !== undefined) job.jobType = jobType;
+  if (image !== undefined) job.image = image;
   if (status !== undefined) {
     if (!['Open', 'In Progress', 'Completed'].includes(status)) {
       throw new AppError('Invalid job status. Allowed: Open, In Progress, Completed.', 400);

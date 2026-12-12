@@ -180,11 +180,11 @@ export default function Forum() {
                 </Link>
 
                 {post.image && (
-                  <Link to={`/forum/${post._id}`} className="block mb-4">
+                  <Link to={`/forum/${post._id}`} className="block mb-4 overflow-hidden rounded-[12px]">
                     <img
                       src={post.image}
                       alt={post.title}
-                      className="max-h-64 rounded-[12px] object-cover border border-slate-100"
+                      className="w-full max-h-72 object-cover"
                     />
                   </Link>
                 )}

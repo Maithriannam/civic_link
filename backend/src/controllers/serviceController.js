@@ -107,7 +107,7 @@ const getService = asyncHandler(async (req, res) => {
 });
 
 const createService = asyncHandler(async (req, res) => {
-  const { title, description, category, price, isFree, priceUnit, location, availability } = req.body;
+  const { title, description, category, price, isFree, priceUnit, location, availability, image } = req.body;
 
   if (!title || !description || !category || !location || !availability) {
     throw new AppError('Title, description, category, location, and availability are required.', 400);
@@ -125,6 +125,7 @@ const createService = asyncHandler(async (req, res) => {
     priceUnit: priceUnit || (freeFlag ? 'Free' : 'per visit'),
     location,
     availability,
+    image: image || '',
     provider: req.user._id,
   });
 
@@ -147,7 +148,7 @@ const updateService = asyncHandler(async (req, res) => {
     throw new AppError('Only the service provider or administrator can update this service.', 403);
   }
 
-  const { title, description, category, price, isFree, priceUnit, location, availability, isActive } = req.body;
+  const { title, description, category, price, isFree, priceUnit, location, availability, image, isActive } = req.body;
   if (title !== undefined) service.title = title;
   if (description !== undefined) service.description = description;
   if (category !== undefined) service.category = category;
@@ -157,6 +158,7 @@ const updateService = asyncHandler(async (req, res) => {
   if (priceUnit !== undefined) service.priceUnit = priceUnit;
   if (location !== undefined) service.location = location;
   if (availability !== undefined) service.availability = availability;
+  if (image !== undefined) service.image = image;
   if (isActive !== undefined) service.isActive = Boolean(isActive);
 
   await service.save();

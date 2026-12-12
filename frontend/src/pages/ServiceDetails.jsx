@@ -155,7 +155,13 @@ export default function ServiceDetails() {
       <AlertBanner type="error" message={error} onClose={() => setError('')} />
       <AlertBanner type="success" message={success} onClose={() => setSuccess('')} />
 
-      <div className="card-surface p-6 sm:p-8 space-y-6">
+      <div className="card-surface overflow-hidden">
+        {service.image && (
+          <div className="h-56 sm:h-72 bg-[#F5F9FF] overflow-hidden">
+            <img src={service.image} alt={service.title} className="w-full h-full object-cover" />
+          </div>
+        )}
+        <div className="p-6 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-3">
@@ -249,6 +255,7 @@ export default function ServiceDetails() {
             </button>
           </div>
         )}
+        </div>
       </div>
 
       {isOwnerOrAdmin && editing && (

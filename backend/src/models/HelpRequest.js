@@ -53,6 +53,10 @@ const helpRequestSchema = new mongoose.Schema(
       enum: ['Low', 'Normal', 'Urgent'],
       default: 'Normal',
     },
+    image: {
+      type: String,
+      default: '',
+    },
     requester: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',

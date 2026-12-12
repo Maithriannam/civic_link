@@ -118,7 +118,7 @@ const getHelpRequest = asyncHandler(async (req, res) => {
 });
 
 const createHelpRequest = asyncHandler(async (req, res) => {
-  const { title, description, category, location, helpType, budget, urgency, isAnonymous } = req.body;
+  const { title, description, category, location, helpType, budget, urgency, image, isAnonymous } = req.body;
   if (!title || !description || !category || !location) {
     throw new AppError('Title, description, category, and location are required.', 400);
   }
@@ -134,6 +134,7 @@ const createHelpRequest = asyncHandler(async (req, res) => {
     helpType: type,
     budget: numericBudget,
     urgency: ['Low', 'Normal', 'Urgent'].includes(urgency) ? urgency : 'Normal',
+    image: image || '',
     requester: req.user._id,
     isAnonymous: Boolean(isAnonymous),
   });
@@ -159,7 +160,7 @@ const updateHelpRequest = asyncHandler(async (req, res) => {
     throw new AppError('Only the requester or administrator can update this request.', 403);
   }
 
-  const { title, description, category, location, helpType, budget, urgency, isAnonymous, status } = req.body;
+  const { title, description, category, location, helpType, budget, urgency, image, isAnonymous, status } = req.body;
   if (title !== undefined) helpReq.title = title;
   if (description !== undefined) helpReq.description = description;
   if (category !== undefined) helpReq.category = category;
@@ -167,6 +168,7 @@ const updateHelpRequest = asyncHandler(async (req, res) => {
   if (helpType !== undefined) helpReq.helpType = helpType === 'paid' ? 'paid' : 'free';
   if (budget !== undefined) helpReq.budget = helpReq.helpType === 'paid' ? Math.max(0, Number(budget) || 0) : 0;
   if (urgency !== undefined) helpReq.urgency = urgency;
+  if (image !== undefined) helpReq.image = image;
   if (isAnonymous !== undefined) helpReq.isAnonymous = Boolean(isAnonymous);
   if (status !== undefined) {
     if (!['Pending', 'Accepted', 'Rejected', 'Completed'].includes(status)) {

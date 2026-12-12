@@ -188,31 +188,38 @@ export default function Jobs() {
               <Link
                 key={job._id}
                 to={`/jobs/${job._id}`}
-                className="card-surface p-5 hover:border-[#007BFF] transition-colors flex flex-col justify-between"
+                className="card-surface overflow-hidden hover:border-[#007BFF] transition-colors flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-medium text-[#007BFF] bg-[#F5F9FF] px-2.5 py-1 rounded-[6px]">
-                      {tCategory(job.category)}
-                    </span>
-                    <div className="flex items-center gap-1.5">
-                      {job.isArchived && (
-                        <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-[6px] bg-slate-100 text-slate-600">
-                          <Archive className="w-3 h-3" strokeWidth={1.5} /> {tStatus('Archived')}
-                        </span>
-                      )}
-                      <StatusBadge status={job.status} />
+                  {job.image && (
+                    <div className="h-44 bg-[#F5F9FF] overflow-hidden">
+                      <img src={job.image} alt={job.title} className="w-full h-full object-cover" />
                     </div>
+                  )}
+                  <div className="p-5 pb-0">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-xs font-medium text-[#007BFF] bg-[#F5F9FF] px-2.5 py-1 rounded-[6px]">
+                        {tCategory(job.category)}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        {job.isArchived && (
+                          <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-[6px] bg-slate-100 text-slate-600">
+                            <Archive className="w-3 h-3" strokeWidth={1.5} /> {tStatus('Archived')}
+                          </span>
+                        )}
+                        <StatusBadge status={job.status} />
+                      </div>
+                    </div>
+                    <h2 className="text-base font-semibold text-[#1E293B] mb-2">
+                      <bdi>{job.title}</bdi>
+                    </h2>
+                    <p className="text-sm text-slate-600 line-clamp-3 mb-4">
+                      <bdi>{job.description}</bdi>
+                    </p>
                   </div>
-                  <h2 className="text-base font-semibold text-[#1E293B] mb-2">
-                    <bdi>{job.title}</bdi>
-                  </h2>
-                  <p className="text-sm text-slate-600 line-clamp-3 mb-4">
-                    <bdi>{job.description}</bdi>
-                  </p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-500">
+                <div className="p-5 pt-4 mt-auto border-t border-slate-100 space-y-2 text-xs text-slate-500">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-sm text-[#1E293B] tabular-nums">
                       <bdi>{job.salary}</bdi>

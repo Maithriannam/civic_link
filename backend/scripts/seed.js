@@ -123,6 +123,7 @@ async function seedDatabase(uriOverride) {
       location: 'Market Road, Ward 5',
       salary: '₹550 / day',
       jobType: 'Daily Wage',
+      image: '/images/job-delivery.jpg',
       creator: citizen2._id,
       status: 'Open',
     },
@@ -135,6 +136,7 @@ async function seedDatabase(uriOverride) {
       location: 'Green Valley, Ward 3',
       salary: '₹450 / visit',
       jobType: 'Part-Time',
+      image: '/images/job-farming.jpg',
       creator: citizen1._id,
       status: 'Open',
     },
@@ -147,6 +149,7 @@ async function seedDatabase(uriOverride) {
       location: 'Market Road, Ward 5',
       salary: '₹12,000 / month',
       jobType: 'Full-Time',
+      image: '/images/job-retail.jpg',
       creator: citizen2._id,
       status: 'In Progress',
     },
@@ -159,6 +162,7 @@ async function seedDatabase(uriOverride) {
       location: 'Town Square, Ward 1',
       salary: '₹700 / day',
       jobType: 'Daily Wage',
+      image: '/images/job-events.jpg',
       creator: citizen1._id,
       status: 'Open',
     },
@@ -171,6 +175,7 @@ async function seedDatabase(uriOverride) {
       location: 'Temple Street, Ward 2',
       salary: '₹850 / day',
       jobType: 'Contract',
+      image: '/images/job-construction.jpg',
       creator: provider1._id,
       status: 'Open',
     },
@@ -183,6 +188,7 @@ async function seedDatabase(uriOverride) {
       location: 'School Lane, Ward 4',
       salary: '₹6,500 / month',
       jobType: 'Part-Time',
+      image: '/images/job-teaching.jpg',
       creator: provider2._id,
       status: 'Completed',
     },
@@ -195,6 +201,7 @@ async function seedDatabase(uriOverride) {
       location: 'Town Square, Ward 1',
       salary: '₹400 / day',
       jobType: 'Daily Wage',
+      image: '/images/job-delivery.jpg',
       creator: citizen2._id,
       status: 'Open',
     },
@@ -207,6 +214,7 @@ async function seedDatabase(uriOverride) {
       location: 'Temple Street, Ward 2',
       salary: '₹650 / day',
       jobType: 'Daily Wage',
+      image: '/images/job-events.jpg',
       creator: citizen1._id,
       status: 'Open',
     },
@@ -219,6 +227,7 @@ async function seedDatabase(uriOverride) {
       location: 'Green Valley, Ward 3',
       salary: '₹9,000 / month',
       jobType: 'Full-Time',
+      image: '/images/job-care.jpg',
       creator: citizen1._id,
       status: 'Open',
     },
@@ -231,6 +240,7 @@ async function seedDatabase(uriOverride) {
       location: 'Riverbank Road, Ward 6',
       salary: '₹600 / day',
       jobType: 'Daily Wage',
+      image: '/images/job-farming.jpg',
       creator: citizen2._id,
       status: 'Open',
     },
@@ -243,6 +253,7 @@ async function seedDatabase(uriOverride) {
       location: 'Market Road, Ward 5',
       salary: '₹8,500 / month',
       jobType: 'Full-Time',
+      image: '/images/job-garage.jpg',
       creator: provider1._id,
       status: 'Open',
     },
@@ -255,6 +266,7 @@ async function seedDatabase(uriOverride) {
       location: 'School Lane, Ward 4',
       salary: '₹4,500 / month',
       jobType: 'Part-Time',
+      image: '/images/job-care.jpg',
       creator: provider2._id,
       status: 'Open',
     },
@@ -263,12 +275,16 @@ async function seedDatabase(uriOverride) {
   const createdJobs = [];
   for (const item of jobSeeds) {
     const { legacyTitle, ...j } = item;
-    const { doc } = await ensureDoc(
+    const { doc, created } = await ensureDoc(
       Job,
       { title: j.title, creator: j.creator },
       j,
       legacyTitle ? { title: legacyTitle, creator: j.creator } : null
     );
+    if (!created && !doc.image && j.image) {
+      doc.image = j.image;
+      await doc.save();
+    }
     createdJobs.push(doc);
   }
 
@@ -284,6 +300,7 @@ async function seedDatabase(uriOverride) {
       priceUnit: 'inspection + parts',
       location: 'Temple Street, Ward 2',
       availability: 'Mon–Sat, 8:00 AM – 7:00 PM',
+      image: '/images/service-electrician.jpg',
       provider: provider1._id,
     },
     {
@@ -296,6 +313,7 @@ async function seedDatabase(uriOverride) {
       priceUnit: 'per visit',
       location: 'Temple Street, Ward 2',
       availability: 'Daily, 7:30 AM – 6:30 PM',
+      image: '/images/service-plumber.jpg',
       provider: provider1._id,
     },
     {
@@ -308,6 +326,7 @@ async function seedDatabase(uriOverride) {
       priceUnit: 'per month',
       location: 'School Lane, Ward 4',
       availability: 'Mon–Fri, 4:00 PM – 7:30 PM',
+      image: '/images/service-tutor.jpg',
       provider: provider2._id,
     },
     {
@@ -320,6 +339,7 @@ async function seedDatabase(uriOverride) {
       priceUnit: 'starting price',
       location: 'School Lane, Ward 4',
       availability: 'Tue–Sun, 10:00 AM – 6:00 PM',
+      image: '/images/service-tailor.jpg',
       provider: provider2._id,
     },
     {
@@ -333,6 +353,7 @@ async function seedDatabase(uriOverride) {
       priceUnit: 'Free Community Service',
       location: 'School Lane, Ward 4',
       availability: 'Sat–Sun, 10:00 AM – 1:00 PM',
+      image: '/images/service-assistance.jpg',
       provider: provider2._id,
     },
     {
@@ -345,6 +366,7 @@ async function seedDatabase(uriOverride) {
       priceUnit: 'base service',
       location: 'Temple Street, Ward 2',
       availability: 'Mon–Sat, 9:00 AM – 6:00 PM',
+      image: '/images/service-electrician.jpg',
       provider: provider1._id,
     },
     {
@@ -357,6 +379,7 @@ async function seedDatabase(uriOverride) {
       priceUnit: 'per repair',
       location: 'Market Road, Ward 5',
       availability: 'Daily, 7:00 AM – 8:00 PM',
+      image: '/images/service-repair.jpg',
       provider: provider1._id,
     },
     {
@@ -369,6 +392,7 @@ async function seedDatabase(uriOverride) {
       priceUnit: 'per visit',
       location: 'Temple Street, Ward 2',
       availability: 'Mon–Sat, 9:00 AM – 6:00 PM',
+      image: '/images/service-carpenter.jpg',
       provider: provider1._id,
     },
     {
@@ -381,6 +405,7 @@ async function seedDatabase(uriOverride) {
       priceUnit: 'per tank / room',
       location: 'Green Valley, Ward 3',
       availability: 'Tue–Sun, 8:00 AM – 5:00 PM',
+      image: '/images/service-cleaning.jpg',
       provider: provider1._id,
     },
     {
@@ -394,6 +419,7 @@ async function seedDatabase(uriOverride) {
       priceUnit: 'per month',
       location: 'School Lane, Ward 4',
       availability: 'Mon–Fri, 5:00 PM – 7:00 PM',
+      image: '/images/service-tutor.jpg',
       provider: provider2._id,
     },
     {
@@ -406,6 +432,7 @@ async function seedDatabase(uriOverride) {
       priceUnit: 'starting price',
       location: 'Town Square, Ward 1',
       availability: 'Mon–Sat, 10:00 AM – 7:00 PM',
+      image: '/images/service-tailor.jpg',
       provider: provider2._id,
     },
     {
@@ -419,6 +446,7 @@ async function seedDatabase(uriOverride) {
       priceUnit: 'Free Community Service',
       location: 'Town Square, Ward 1',
       availability: 'Sat–Sun, 10:00 AM – 1:00 PM',
+      image: '/images/service-assistance.jpg',
       provider: provider2._id,
     },
   ];
@@ -426,12 +454,16 @@ async function seedDatabase(uriOverride) {
   const createdServices = [];
   for (const item of serviceSeeds) {
     const { legacyTitle, ...s } = item;
-    const { doc } = await ensureDoc(
+    const { doc, created } = await ensureDoc(
       Service,
       { title: s.title, provider: s.provider },
       s,
       legacyTitle ? { title: legacyTitle, provider: s.provider } : null
     );
+    if (!created && !doc.image && s.image) {
+      doc.image = s.image;
+      await doc.save();
+    }
     createdServices.push(doc);
   }
 
@@ -590,6 +622,7 @@ async function seedDatabase(uriOverride) {
         'Join neighbors at Town Square this Sunday from 9 AM to 6 PM for fresh farm produce stalls, handmade crafts, children’s games, and community lunch. Volunteers needed for stall setup at 7:30 AM.',
       category: 'Local Event / Fest',
       location: 'Town Square, Ward 1',
+      image: '/images/forum-mela.jpg',
       likes: [citizen2._id, provider1._id, provider2._id],
     },
     {
@@ -599,6 +632,7 @@ async function seedDatabase(uriOverride) {
         'Three dark stretches near Temple Street corner have been fixed by the panchayat team yesterday. If any lane still has flickering bulbs, please reply with the pole number so we can compile a list.',
       category: 'Community Update',
       location: 'Temple Street, Ward 2',
+      image: '/images/forum-streetlight.jpg',
       likes: [citizen1._id, citizen2._id],
     },
     {
@@ -608,6 +642,7 @@ async function seedDatabase(uriOverride) {
         'We have 6 free table spaces outside Market Road Cooperative Hall every Saturday morning for home bakers, tailors, and vegetable growers. Message or comment to reserve a spot!',
       category: 'Community Update',
       location: 'Market Road, Ward 5',
+      image: '/images/forum-market.jpg',
       likes: [citizen1._id, provider2._id],
     },
     {
@@ -617,6 +652,7 @@ async function seedDatabase(uriOverride) {
         'Every Wednesday and Friday at 5 PM, I will host a 1-hour storybook reading and homework circle at School Lane Community Library. All school children are welcome!',
       category: 'Success Story',
       location: 'School Lane, Ward 4',
+      image: '/images/forum-reading.jpg',
       likes: [citizen1._id, citizen2._id, provider1._id],
     },
     {
@@ -626,6 +662,7 @@ async function seedDatabase(uriOverride) {
         'Several seniors living alone on Green Valley Lane find it hard to carry heavy rice bags and gas cylinders. Let us form a 4-person weekend volunteer rotation so nobody struggles alone.',
       category: 'Daily Help Callout',
       location: 'Green Valley, Ward 3',
+      image: '/images/forum-groceries.jpg',
       likes: [provider2._id],
     },
     {
@@ -635,6 +672,7 @@ async function seedDatabase(uriOverride) {
         'Overhead tank cleaning in Ward 4 and Ward 5 is scheduled for Thursday 11 AM to 3 PM. Please store drinking water beforehand and share this notice with elderly neighbors.',
       category: 'Problem Discussion',
       location: 'Market Road, Ward 5',
+      image: '/images/forum-watertank.jpg',
       likes: [provider1._id],
     },
   ];
@@ -646,6 +684,10 @@ async function seedDatabase(uriOverride) {
       { title: postData.title, author: postData.author },
       postData
     );
+    if (!created && !doc.image && postData.image) {
+      doc.image = postData.image;
+      await doc.save();
+    }
     createdPosts.push({ doc, created });
   }
 
@@ -682,6 +724,7 @@ async function seedDatabase(uriOverride) {
       helpType: 'free',
       budget: 0,
       urgency: 'Normal',
+      image: '/images/help-groceries.jpg',
       requester: citizen1._id,
       isAnonymous: false,
       status: 'Pending',
@@ -695,6 +738,7 @@ async function seedDatabase(uriOverride) {
       helpType: 'paid',
       budget: 150,
       urgency: 'Urgent',
+      image: '/images/help-gas.jpg',
       requester: citizen1._id,
       isAnonymous: true,
       status: 'Pending',
@@ -708,6 +752,7 @@ async function seedDatabase(uriOverride) {
       helpType: 'free',
       budget: 0,
       urgency: 'Normal',
+      image: '/images/help-cleanup.jpg',
       requester: citizen2._id,
       isAnonymous: false,
       status: 'Pending',
@@ -721,6 +766,7 @@ async function seedDatabase(uriOverride) {
       helpType: 'paid',
       budget: 250,
       urgency: 'Urgent',
+      image: '/images/help-elderly.jpg',
       requester: citizen2._id,
       isAnonymous: false,
       status: 'Pending',
@@ -728,7 +774,15 @@ async function seedDatabase(uriOverride) {
   ];
 
   for (const h of helpSeeds) {
-    await ensureDoc(HelpRequest, { title: h.title, requester: h.requester }, h);
+    const { doc, created } = await ensureDoc(
+      HelpRequest,
+      { title: h.title, requester: h.requester },
+      h
+    );
+    if (!created && !doc.image && h.image) {
+      doc.image = h.image;
+      await doc.save();
+    }
   }
 
   // Seed one sample job application + one sample service request if none exist

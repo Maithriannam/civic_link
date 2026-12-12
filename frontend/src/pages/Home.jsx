@@ -390,23 +390,30 @@ export default function Home() {
               <Link
                 key={job._id}
                 to={`/jobs/${job._id}`}
-                className="card-surface p-5 hover:border-[#007BFF] transition-colors flex flex-col justify-between"
+                className="card-surface overflow-hidden hover:border-[#007BFF] transition-colors flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-medium text-[#007BFF] bg-[#F5F9FF] px-2.5 py-1 rounded-[6px]">
-                      {tCategory(job.category)}
-                    </span>
-                    <StatusBadge status={job.status} />
+                  {job.image && (
+                    <div className="h-40 bg-[#F5F9FF] overflow-hidden">
+                      <img src={job.image} alt={job.title} className="w-full h-full object-cover" />
+                    </div>
+                  )}
+                  <div className="p-5 pb-0">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-xs font-medium text-[#007BFF] bg-[#F5F9FF] px-2.5 py-1 rounded-[6px]">
+                        {tCategory(job.category)}
+                      </span>
+                      <StatusBadge status={job.status} />
+                    </div>
+                    <h3 className="font-semibold text-[#1E293B] text-base mb-1.5 line-clamp-1">
+                      <bdi>{job.title}</bdi>
+                    </h3>
+                    <p className="text-sm text-slate-600 line-clamp-2 mb-3">
+                      <bdi>{job.description}</bdi>
+                    </p>
                   </div>
-                  <h3 className="font-semibold text-[#1E293B] text-base mb-1.5 line-clamp-1">
-                    <bdi>{job.title}</bdi>
-                  </h3>
-                  <p className="text-sm text-slate-600 line-clamp-2 mb-3">
-                    <bdi>{job.description}</bdi>
-                  </p>
                 </div>
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <div className="p-5 pt-3 mt-auto border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                   <span className="inline-flex items-center gap-1">
                     <MapPin className="w-3.5 h-3.5 text-slate-400" strokeWidth={1.5} />
                     <bdi>{job.location}</bdi>
@@ -444,23 +451,30 @@ export default function Home() {
               <Link
                 key={service._id}
                 to={`/services/${service._id}`}
-                className="card-surface p-5 hover:border-[#007BFF] transition-colors flex flex-col justify-between"
+                className="card-surface overflow-hidden hover:border-[#007BFF] transition-colors flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-medium text-[#007BFF] bg-[#F5F9FF] px-2.5 py-1 rounded-[6px]">
-                      {tCategory(service.category)}
-                    </span>
-                    <StatusBadge status={service.isFree ? 'Free' : 'Paid'} />
+                  {service.image && (
+                    <div className="h-40 bg-[#F5F9FF] overflow-hidden">
+                      <img src={service.image} alt={service.title} className="w-full h-full object-cover" />
+                    </div>
+                  )}
+                  <div className="p-5 pb-0">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-xs font-medium text-[#007BFF] bg-[#F5F9FF] px-2.5 py-1 rounded-[6px]">
+                        {tCategory(service.category)}
+                      </span>
+                      <StatusBadge status={service.isFree ? 'Free' : 'Paid'} />
+                    </div>
+                    <h3 className="font-semibold text-[#1E293B] text-base mb-1.5 line-clamp-1">
+                      <bdi>{service.title}</bdi>
+                    </h3>
+                    <p className="text-sm text-slate-600 line-clamp-2 mb-3">
+                      <bdi>{service.description}</bdi>
+                    </p>
                   </div>
-                  <h3 className="font-semibold text-[#1E293B] text-base mb-1.5 line-clamp-1">
-                    <bdi>{service.title}</bdi>
-                  </h3>
-                  <p className="text-sm text-slate-600 line-clamp-2 mb-3">
-                    <bdi>{service.description}</bdi>
-                  </p>
                 </div>
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <div className="p-5 pt-3 mt-auto border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                   <bdi>{service.provider?.name}</bdi>
                   <span className="font-medium text-[#1E293B] tabular-nums">
                     {service.isFree ? t('common.free') : formatCurrency(service.price)}

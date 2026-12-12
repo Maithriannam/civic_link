@@ -297,24 +297,31 @@ export default function Services() {
               <Link
                 key={service._id}
                 to={`/services/${service._id}`}
-                className="card-surface p-5 hover:border-[#007BFF] transition-colors flex flex-col justify-between"
+                className="card-surface overflow-hidden hover:border-[#007BFF] transition-colors flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-medium text-[#007BFF] bg-[#F5F9FF] px-2.5 py-1 rounded-[6px]">
-                      {tCategory(service.category)}
-                    </span>
-                    <StatusBadge status={service.isFree ? 'Free' : 'Paid'} />
+                  {service.image && (
+                    <div className="h-44 bg-[#F5F9FF] overflow-hidden">
+                      <img src={service.image} alt={service.title} className="w-full h-full object-cover" />
+                    </div>
+                  )}
+                  <div className="p-5 pb-0">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-xs font-medium text-[#007BFF] bg-[#F5F9FF] px-2.5 py-1 rounded-[6px]">
+                        {tCategory(service.category)}
+                      </span>
+                      <StatusBadge status={service.isFree ? 'Free' : 'Paid'} />
+                    </div>
+                    <h2 className="text-base font-semibold text-[#1E293B] mb-2">
+                      <bdi>{service.title}</bdi>
+                    </h2>
+                    <p className="text-sm text-slate-600 line-clamp-3 mb-4">
+                      <bdi>{service.description}</bdi>
+                    </p>
                   </div>
-                  <h2 className="text-base font-semibold text-[#1E293B] mb-2">
-                    <bdi>{service.title}</bdi>
-                  </h2>
-                  <p className="text-sm text-slate-600 line-clamp-3 mb-4">
-                    <bdi>{service.description}</bdi>
-                  </p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-500">
+                <div className="p-5 pt-4 mt-auto border-t border-slate-100 space-y-2 text-xs text-slate-500">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-semibold text-[#1E293B] tabular-nums">
                       {service.isFree ? t('common.free') : formatCurrency(service.price)}

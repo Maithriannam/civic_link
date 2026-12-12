@@ -60,6 +60,10 @@ const serviceSchema = new mongoose.Schema(
       trim: true,
       maxlength: [120, 'Availability cannot exceed 120 characters'],
     },
+    image: {
+      type: String,
+      default: '',
+    },
     provider: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
