@@ -31,10 +31,20 @@ app.use(
   })
 );
 
-const allowedOrigins = (env.FRONTEND_URL || '')
+const explicitOrigins = (process.env.FRONTEND_URL || '')
   .split(',')
   .map((s) => s.trim())
   .filter(Boolean);
+
+const vercelOrigins = [
+  process.env.VERCEL_URL,
+  process.env.VERCEL_BRANCH_URL,
+  process.env.VERCEL_PROJECT_PRODUCTION_URL,
+]
+  .map((host) => (host ? `https://${host.replace(/^https?:\/\//i, '').trim()}` : ''))
+  .filter(Boolean);
+
+const allowedOrigins = Array.from(new Set([...explicitOrigins, ...vercelOrigins]));
 
 app.use(
   cors({
@@ -44,7 +54,7 @@ app.use(
       if (allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
         return callback(null, true);
       }
-      if (/^https:\/\/.*\.vercel\.app$/i.test(origin) && allowedOrigins.length === 0) {
+      if (/^https:\/\/.*\.vercel\.app$/i.test(origin) && explicitOrigins.length === 0) {
         return callback(null, true);
       }
       return callback(new Error('Not allowed by CORS'));
@@ -66,6 +76,11 @@ const authLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   message: { success: false, message: 'Too many authentication attempts. Please try again shortly.' },
+});
+
+// Root API status endpoint
+app.get('/api', (req, res) => {
+  res.json({ success: true, message: 'CivicLink API is running.' });
 });
 
 // Health endpoint (does not fail if DB is still connecting)
